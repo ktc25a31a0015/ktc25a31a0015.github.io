@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#080c17">
+  <meta name="description" content="ホールドハンター - Unity WebGL Game">
+
+  <title>HOLD HUNTER | YUYA OZAKI</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="holdhunter.css">
+</head>
+
+<body class="game-page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <a href="../index.html#works" class="game-back">
+        ← BACK TO WORKS
+      </a>
+
+      <span class="logo">
+        YUYA OZAKI
+      </span>
+    </div>
+  </header>
+
+  <main class="game-main">
+
+    <!-- TITLE -->
+    <section class="game-heading">
+      <div class="section-label">
+        UNITY / WEBGL GAME
+      </div>
+
+      <h1>ホールドハンター</h1>
+
+      <p>
+        瞬発力とタイピング力が求められる3Dアクションゲーム。<br>
+        自分の限界に挑戦しよう。
+      </p>
+
+      <p>
+        <strong class="play-guide-title">プレイ手順</strong><br>
+        1.&nbsp;&nbsp;&nbsp;難易度とマップ、遊びかたを選択（そのまま遊ぶなら3へ）<br>
+        2.&nbsp;&nbsp;&nbsp;今から登るコースを作る<br>
+        3.&nbsp;&nbsp;&nbsp;画面に表示されたキーを押して頂上を目指す！<br>
+      </p>
+
+    </section>
+
+    <!-- GAME PLAYER -->
+    <section class="game-section">
+
+        <!-- FULLSCREEN BUTTON -->
+        <div class="game-controls">
+            <button
+                type="button"
+                id="fullscreenButton"
+                class="fullscreen-button">
+                FULLSCREEN ⛶
+            </button>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div class="game-container">
+            <iframe
+                id="gameFrame"
+                src="../games/holdhunter/index.html"
+                title="ホールドハンター"
+                allow="fullscreen; autoplay"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <p class="game-description">
+            ゲームが読み込まれるまで少し時間がかかる場合があります。
+        </p>
+
+    </section>
+
+    <!-- INFORMATION -->
+    <section class="game-information">
+
+      <div class="section-label">
+        GAME INFORMATION
+      </div>
+
+      <h2>ABOUT THE GAME</h2>
+
+      <p>
+        Unityを使用して開発した3Dアクションゲーム。
+        プレイヤーの判断力とタイピング力を活かして攻略します。
+      </p>
+
+      <div class="game-tags">
+        <span class="tag">Unity</span>
+        <span class="tag">C#</span>
+        <span class="tag">3D ACTION</span>
+        <span class="tag">TEAM DEVELOPMENT</span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    2026 YUYA OZAKI / GAME ENGINEER
+  </footer>
+
+  <script>
+    const gameFrame = document.getElementById("gameFrame");
+    const fullscreenButton =
+      document.getElementById("fullscreenButton");
+
+    // Fullscreen
+    fullscreenButton.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await gameFrame.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (error) {
+        console.error("Fullscreen error:", error);
+      }
+    });
+  </script>
+
+</body>
+</html>

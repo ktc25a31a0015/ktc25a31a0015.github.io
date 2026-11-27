@@ -1,0 +1,209 @@
+/* =========================================
+   HEADER
+========================================= */
+
+.game-back {
+    color: #aab3cc;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+.game-back:hover {
+    color: #ffffff;
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+.game-main {
+    width: min(1100px, calc(100% - 40px));
+    margin: 70px auto 100px;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.game-heading {
+    padding-bottom: 0;
+}
+
+.game-heading h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin: 15px 0;
+}
+
+.play-guide-title {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.game-heading p {
+    color: #aab3cc;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* =========================================
+   GAME PLAYER
+========================================= */
+
+.game-section {
+    width: 100%;
+}
+
+/* =========================================
+   GAME PLAYER
+========================================= */
+
+.game-section {
+    width: 100%;
+}
+
+/* =========================================
+   GAME CONTROLS
+========================================= */
+
+.game-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   FULLSCREEN BUTTON
+========================================= */
+
+.fullscreen-button {
+    padding: 5px 12px;
+
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+
+    color: var(--muted);
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+/* 状態による見た目の変化を無効化 */
+
+.fullscreen-button:hover,
+.fullscreen-button:focus,
+.fullscreen-button:active {
+    background: var(--panel);
+    color: var(--muted);
+    border-color: var(--line);
+    outline: none;
+}
+
+/* =========================================
+   UNITY WEBGL
+========================================= */
+
+.game-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    position: relative;
+    overflow: hidden;
+
+    background: #000;
+    border-radius: 10px;
+}
+
+.game-container iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    border: none;
+}
+
+/* =========================================
+   GAME DESCRIPTION
+========================================= */
+
+.game-description {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   GAME INFORMATION
+========================================= */
+
+.game-information {
+    margin-top: 80px;
+}
+
+.game-information h2 {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.game-information p {
+    max-width: 700px;
+    color: #aab3cc;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.game-tags {
+    margin-top: 20px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.game-page footer {
+    text-align: center;
+    padding: 30px 15px;
+
+    color: #7f8aa5;
+    font-size: 11px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .game-nav {
+        padding: 18px 20px;
+    }
+
+    .game-main {
+        margin-top: 45px;
+    }
+
+    .game-player {
+        padding: 12px;
+    }
+
+    .game-container {
+        aspect-ratio: 4 / 3;
+    }
+
+    .game-player-header {
+        font-size: 10px;
+    }
+
+    .fullscreen-button {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .game-information {
+        margin-top: 55px;
+    }
+}
