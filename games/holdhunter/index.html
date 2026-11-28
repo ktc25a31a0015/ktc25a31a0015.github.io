@@ -25,7 +25,6 @@
             width: 100%;
             height: 100%;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
         }
@@ -37,8 +36,16 @@
             aspect-ratio: 16 / 9;
         }
 
+        /* Loading Screen */
         #unity-loading-bar {
             position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
         }
 
         #unity-warning {
@@ -57,10 +64,17 @@
 
 <body>
     <div id="unity-container" class="unity-desktop">
-        <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+
+        <canvas
+            id="unity-canvas"
+            width="1280"
+            height="720"
+            tabindex="0">
+        </canvas>
 
         <div id="unity-loading-bar">
             <div id="unity-logo"></div>
+
             <div id="unity-progress-bar-empty">
                 <div id="unity-progress-bar-full"></div>
             </div>
@@ -71,52 +85,72 @@
         <div id="unity-footer">
             <div id="unity-build-title">HoldHunter</div>
         </div>
+
     </div>
 
     <script>
         var canvas = document.querySelector("#unity-canvas");
 
+        // Canvasのサイズ調整
         function resizeUnityCanvas() {
-          const aspectRatio = 16 / 9;
 
-          // ブラウザの実際の表示可能領域
-          const availableWidth = document.documentElement.clientWidth;
-          const availableHeight = document.documentElement.clientHeight;
+            const aspectRatio = 16 / 9;
 
-          let width = availableWidth;
-          let height = Math.floor(width / aspectRatio);
+            const availableWidth =
+                document.documentElement.clientWidth;
 
-          // 高さが超過する場合は高さを基準にする
-          if (height > availableHeight) {
-              height = availableHeight;
-              width = Math.floor(height * aspectRatio);
-          }
+            const availableHeight =
+                document.documentElement.clientHeight;
 
-          canvas.style.width = width + "px";
-          canvas.style.height = height + "px";
+            let width = availableWidth;
+            let height = Math.floor(width / aspectRatio);
+
+            // 高さが超過する場合は高さを基準にする
+            if (height > availableHeight) {
+                height = availableHeight;
+                width = Math.floor(height * aspectRatio);
+            }
+
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
         }
 
-        window.addEventListener("resize", resizeUnityCanvas);
-
+        // 初期サイズ設定
         resizeUnityCanvas();
 
+        // ウィンドウのリサイズ
+        window.addEventListener("resize", () => {
+            requestAnimationFrame(resizeUnityCanvas);
+        });
+
+        // ページ復帰時
+        window.addEventListener("pageshow", () => {
+            requestAnimationFrame(resizeUnityCanvas);
+        });
+
+        // Unity警告表示
         function unityShowBanner(msg, type) {
-            var warningBanner = document.querySelector("#unity-warning");
+
+            var warningBanner =
+                document.querySelector("#unity-warning");
 
             function updateBannerVisibility() {
                 warningBanner.style.display =
-                    warningBanner.children.length ? 'block' : 'none';
+                    warningBanner.children.length ? "block" : "none";
             }
 
-            var div = document.createElement('div');
+            var div = document.createElement("div");
             div.innerHTML = msg;
+
             warningBanner.appendChild(div);
 
-            if (type == 'error') {
-                div.style = 'background: red; padding: 10px;';
-            } else {
-                if (type == 'warning') {
-                    div.style = 'background: yellow; padding: 10px;';
+            if (type == "error") {
+                div.style = "background: red; padding: 10px;";
+            }
+            else {
+                if (type == "warning") {
+                    div.style =
+                        "background: yellow; padding: 10px;";
                 }
 
                 setTimeout(function() {
@@ -128,6 +162,7 @@
             updateBannerVisibility();
         }
 
+        // Unity Build設定
         var buildUrl = "Build";
         var loaderUrl = buildUrl + "/Builds.loader.js";
 
@@ -143,26 +178,57 @@
             showBanner: unityShowBanner
         };
 
-        document.querySelector("#unity-loading-bar").style.display = "block";
+        // Loading Screen表示
+        document.querySelector("#unity-loading-bar").style.display = "flex";
 
+        // Unity Loader読み込み
         var script = document.createElement("script");
 
         script.src = loaderUrl;
 
         script.onload = () => {
-            createUnityInstance(canvas, config, (progress) => {
-                document.querySelector("#unity-progress-bar-full")
-                    .style.width = 100 * progress + "%";
 
-            }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
+            createUnityInstance(
+                canvas,
+                config,
+                (progress) => {
+
+                    // Loading Progress
+                    document.querySelector(
+                        "#unity-progress-bar-full"
+                    ).style.width = (100 * progress) + "%";
+
+                }
+
+            ).then((unityInstance) => {
+
+                // Unity起動完了
+                document.querySelector(
+                    "#unity-loading-bar"
+                ).style.display = "none";
+
+                // Canvasサイズ再調整
+                requestAnimationFrame(() => {
+
+                    resizeUnityCanvas();
+
+                    // Canvasにフォーカス
+                    canvas.focus({
+                        preventScroll: true
+                    });
+
+                });
 
             }).catch((message) => {
+
+                console.error(message);
                 alert(message);
+
             });
         };
 
         document.body.appendChild(script);
+
     </script>
 </body>
 </html>
