@@ -67,11 +67,11 @@ body {
 
 #unity-canvas {
     display: block;
-
     flex: none;
 
-    background: #231F20;
+    aspect-ratio: 16 / 9;
 
+    background: #000;
     outline: none;
 }
 

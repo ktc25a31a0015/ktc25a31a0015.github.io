@@ -19,8 +19,8 @@
         <!-- Unity Canvas -->
         <canvas
             id="unity-canvas"
-            width="960"
-            height="600"
+            width="1280px"
+            height="720px"
             tabindex="0">
         </canvas>
 
@@ -103,41 +103,21 @@
         ================================= */
 
         function resizeUnityCanvas() {
+            const aspectRatio = 16 / 9;
 
-            const availableWidth =
-                container.clientWidth;
+            const availableWidth = container.clientWidth;
+            const availableHeight = container.clientHeight;
 
-            const availableHeight =
-                container.clientHeight;
+            let width = availableWidth;
+            let height = width / aspectRatio;
 
-            if (availableWidth <= 0 || availableHeight <= 0) {
-                return;
+            if (height > availableHeight) {
+                height = availableHeight;
+                width = height * aspectRatio;
             }
 
-            // Mobile
-            if (isMobile) {
-
-                canvas.style.width = "100%";
-                canvas.style.height = "100%";
-
-                return;
-            }
-
-            // Maintain 960:600 aspect ratio
-            const scale = Math.min(
-                availableWidth / BASE_WIDTH,
-                availableHeight / BASE_HEIGHT
-            );
-
-            const width =
-                Math.floor(BASE_WIDTH * scale);
-
-            const height =
-                Math.floor(BASE_HEIGHT * scale);
-
-            canvas.style.width = width + "px";
-            canvas.style.height = height + "px";
-
+            canvas.style.width = Math.floor(width) + "px";
+            canvas.style.height = Math.floor(height) + "px";
         }
 
 
@@ -246,37 +226,18 @@
 
         const buildUrl = "Build";
 
-        const loaderUrl =
-            buildUrl + "/Builds.loader.js";
+        const loaderUrl = buildUrl + "/Builds.loader.js";
 
         const config = {
-
             arguments: [],
-
-            dataUrl:
-                buildUrl + "/Builds.data",
-
-            frameworkUrl:
-                buildUrl + "/Builds.framework.js",
-
-            codeUrl:
-                buildUrl + "/Builds.wasm",
-
-            streamingAssetsUrl:
-                "StreamingAssets",
-
-            companyName:
-                "TeamRuka",
-
-            productName:
-                "HoldHunter",
-
-            productVersion:
-                "0.1.0",
-
-            showBanner:
-                unityShowBanner
-
+            dataUrl: buildUrl + "/Builds.data",
+            frameworkUrl: buildUrl + "/Builds.framework.js",
+            codeUrl: buildUrl + "/Builds.wasm",
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: "TeamRuka",
+            productName: "HoldHunter",
+            productVersion: "0.1.0",
+            showBanner: unityShowBanner
         };
 
 
