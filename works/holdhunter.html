@@ -114,20 +114,33 @@
 
   <script>
     const gameFrame = document.getElementById("gameFrame");
-    const fullscreenButton =
-      document.getElementById("fullscreenButton");
+    const fullscreenButton = document.getElementById("fullscreenButton");
 
     // Fullscreen
     fullscreenButton.addEventListener("click", async () => {
-      try {
-        if (!document.fullscreenElement) {
-          await gameFrame.requestFullscreen();
-        } else {
-          await document.exitFullscreen();
+        try {
+            if (!document.fullscreenElement) {
+                await gameFrame.requestFullscreen();
+            } else {
+                await document.exitFullscreen();
+            }
+        } catch (error) {
+            console.error("Fullscreen error:", error);
         }
-      } catch (error) {
-        console.error("Fullscreen error:", error);
-      }
+    });
+
+    // Fullscreen state changed
+    document.addEventListener("fullscreenchange", () => {
+
+        requestAnimationFrame(() => {
+            if (gameFrame.contentWindow) {
+
+                // iframe内部にリサイズを通知
+                gameFrame.contentWindow.dispatchEvent(
+                    new Event("resize")
+                );
+            }
+        });
     });
   </script>
 

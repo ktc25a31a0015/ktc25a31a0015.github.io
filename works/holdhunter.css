@@ -55,12 +55,17 @@
     width: 100%;
 }
 
-/* =========================================
-   GAME PLAYER
-========================================= */
+#gameFrame:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
 
-.game-section {
-    width: 100%;
+#gameFrame:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
 }
 
 /* =========================================
