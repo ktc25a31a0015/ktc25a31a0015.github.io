@@ -76,6 +76,30 @@
     <script>
         var canvas = document.querySelector("#unity-canvas");
 
+        function resizeUnityCanvas() {
+          const aspectRatio = 16 / 9;
+
+          // ブラウザの実際の表示可能領域
+          const availableWidth = document.documentElement.clientWidth;
+          const availableHeight = document.documentElement.clientHeight;
+
+          let width = availableWidth;
+          let height = Math.floor(width / aspectRatio);
+
+          // 高さが超過する場合は高さを基準にする
+          if (height > availableHeight) {
+              height = availableHeight;
+              width = Math.floor(height * aspectRatio);
+          }
+
+          canvas.style.width = width + "px";
+          canvas.style.height = height + "px";
+        }
+
+        window.addEventListener("resize", resizeUnityCanvas);
+
+        resizeUnityCanvas();
+
         function unityShowBanner(msg, type) {
             var warningBanner = document.querySelector("#unity-warning");
 
