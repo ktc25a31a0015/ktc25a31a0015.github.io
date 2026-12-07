@@ -162,11 +162,34 @@
     const wrapButton = createButton("折り返し", () => {
       content.classList.toggle("wrap");
     });
+    
+    let savedScrollY = 0;
 
     const fullButton = createButton("全画面", () => {
-      const fullscreen = block.classList.toggle("cb-fullscreen");
-      document.body.classList.toggle("cb-modal-open", fullscreen);
-      fullButton.textContent = fullscreen ? "全画面解除" : "全画面";
+        const fullscreen = block.classList.contains("cb-fullscreen");
+
+        if (!fullscreen) {
+            // 現在のスクロール位置を保存
+            savedScrollY = window.scrollY;
+
+            // ページ全体を固定
+            document.documentElement.classList.add("cb-modal-open");
+            document.body.classList.add("cb-modal-open");
+
+            block.classList.add("cb-fullscreen");
+
+            fullButton.textContent = "全画面解除";
+
+        } else {
+            block.classList.remove("cb-fullscreen");
+
+            document.documentElement.classList.remove("cb-modal-open");
+            document.body.classList.remove("cb-modal-open");
+
+            window.scrollTo(0, savedScrollY);
+
+            fullButton.textContent = "全画面";
+        }
     });
 
     const collapseButton = createButton("折りたたむ", () => {
@@ -188,22 +211,28 @@
 
     await refresh();
   }
-
+  
   document.addEventListener("keydown", (event) => {
-    if(event.key !== "Escape") return;
+    if (event.key !== "Escape") return;
 
     const fullscreen = document.querySelector(".cb-fullscreen");
-    if(!fullscreen) return;
+
+    if (!fullscreen) return;
 
     fullscreen.classList.remove("cb-fullscreen");
+
+    document.documentElement.classList.remove("cb-modal-open");
     document.body.classList.remove("cb-modal-open");
 
-    const button = Array.from(fullscreen.querySelectorAll(".cb-button"))
-        .find(button => button.textContent == "全画面解除");
-    
-    if(button){
+    const button = Array.from(
+        fullscreen.querySelectorAll(".cb-button")
+    ).find(button => button.textContent === "全画面解除");
+
+    if (button) {
         button.textContent = "全画面";
     }
+
+    window.scrollTo(0, savedScrollY);
   });
 
   async function start() {
