@@ -163,11 +163,6 @@
       content.classList.toggle("wrap");
     });
 
-    const themeButton = createButton("ライト", () => {
-      const light = block.classList.toggle("cb-light");
-      themeButton.textContent = light ? "ダーク" : "ライト";
-    });
-
     const fullButton = createButton("全画面", () => {
       const fullscreen = block.classList.toggle("cb-fullscreen");
       fullButton.textContent = fullscreen ? "全画面解除" : "全画面";
@@ -183,7 +178,6 @@
       copyButton,
       downloadButton,
       wrapButton,
-      themeButton,
       fullButton,
       collapseButton
     );
