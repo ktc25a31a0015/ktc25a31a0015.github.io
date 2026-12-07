@@ -1,0 +1,135 @@
+.codeblock {
+    --cb-bg: #0d0d0d;
+    --cb-header: #171717;
+    --cb-text: #e5e5e5;
+    --cb-border: #303030;
+    --cb-muted: #999;
+
+    position: relative;
+    width: 100%;
+    overflow: 16px 0;
+    border: 1px solid var(--cb-border);
+    border-radius: 12px;
+    background: var(--cb-bg);
+    color: var(--cb-text);
+    font-family: Arial, sans-serif;
+}
+
+.codeblock.cb-light {
+    --cb-bg: #ffffff;
+    --cb-header: #f4f4f4;
+    --cb-text: #222;
+    --cb-border: #ddd;
+    --cb-muted: #666;
+}
+
+.cb-header {
+    min-height: 44px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--cb-header);
+    border-bottom: 1px solid var(--cb-border);
+}
+
+.cb-language {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cb-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.cb-button {
+  border: 1px solid var(--cb-border);
+  border-radius: 6px;
+  padding: 6px 9px;
+  background: transparent;
+  color: var(--cb-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cb-button:hover {
+  background: #5553;
+}
+
+.cb-content {
+  overflow: auto;
+  max-height: 600px;
+}
+
+.cb-content pre {
+  margin: 0;
+  padding: 16px;
+  min-width: max-content;
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.cb-content code {
+  font-family: Consolas, Monaco, monospace;
+}
+
+.cb-content.wrap pre {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cb-content.wrap code {
+  white-space: inherit;
+}
+
+.cb-error {
+  padding: 15px;
+  color: #ff7777;
+  font-size: 13px;
+}
+
+.cb-collapsed .cb-content {
+  display: none;
+}
+
+.cb-fullscreen {
+  position: fixed;
+  inset: 10px;
+  z-index: 99999;
+  width: auto;
+  height: auto;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cb-fullscreen .cb-content {
+  flex: 1;
+  max-height: none;
+}
+
+.cb-fullscreen .cb-content pre {
+  min-height: 100%;
+}
+
+.cb-status {
+  color: var(--cb-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .cb-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cb-content pre {
+    font-size: 12px;
+  }
+}
