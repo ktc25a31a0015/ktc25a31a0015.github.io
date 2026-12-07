@@ -165,6 +165,7 @@
 
     const fullButton = createButton("全画面", () => {
       const fullscreen = block.classList.toggle("cb-fullscreen");
+      document.body.classList.toggle("cb-modal-open", fullscreen);
       fullButton.textContent = fullscreen ? "全画面解除" : "全画面";
     });
 
@@ -187,6 +188,23 @@
 
     await refresh();
   }
+
+  document.addEventListener("keydown", (event) => {
+    if(event.key !== "Escape") return;
+
+    const fullscreen = document.querySelector(".cb-fullscreen");
+    if(!fullscreen) return;
+
+    fullscreen.classList.remove("cb-fullscreen");
+    document.body.classList.remove("cb-modal-open");
+
+    const button = Array.from(fullscreen.querySelectorAll(".cb-button"))
+        .find(button => button.textContent == "全画面解除");
+    
+    if(button){
+        button.textContent = "全画面";
+    }
+  });
 
   async function start() {
     const blocks = document.querySelectorAll(

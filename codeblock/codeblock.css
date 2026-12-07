@@ -104,6 +104,10 @@
   display: none;
 }
 
+body.cb-modal-open {
+    overflow: hidden;
+}
+
 .cb-fullscreen {
     position: fixed;
     inset: 0;
