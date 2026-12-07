@@ -178,8 +178,6 @@
       collapseButton.textContent = collapsed ? "展開" : "折りたたむ";
     });
 
-    const reloadButton = createButton("再読み込み", refresh);
-
     actions.append(
       status,
       copyButton,
@@ -187,8 +185,7 @@
       wrapButton,
       themeButton,
       fullButton,
-      collapseButton,
-      reloadButton
+      collapseButton
     );
 
     header.append(languageLabel, actions);
@@ -222,17 +219,4 @@
   } else {
     start();
   }
-
-  // 後から追加したコードブロックにも対応
-  window.CodeBlock = {
-    refreshAll() {
-      document.querySelectorAll(".codeblock").forEach(block => {
-        const button = Array.from(
-          block.querySelectorAll("button")
-        ).find(button => button.textContent === "再読み込み");
-
-        button?.click();
-      });
-    }
-  };
 })();

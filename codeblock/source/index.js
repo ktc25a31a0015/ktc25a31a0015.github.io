@@ -219,17 +219,4 @@
   } else {
     start();
   }
-
-  // 後から追加したコードブロックにも対応
-  window.ChatGPTCodeBlock = {
-    refreshAll() {
-      document.querySelectorAll(".chatgpt-codeblock").forEach(block => {
-        const button = Array.from(
-          block.querySelectorAll("button")
-        ).find(button => button.textContent === "再読み込み");
-
-        button?.click();
-      });
-    }
-  };
 })();
