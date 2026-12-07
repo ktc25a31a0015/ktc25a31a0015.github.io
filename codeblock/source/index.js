@@ -178,8 +178,6 @@
       collapseButton.textContent = collapsed ? "展開" : "折りたたむ";
     });
 
-    const reloadButton = createButton("再読み込み", refresh);
-
     actions.append(
       status,
       copyButton,
@@ -187,8 +185,7 @@
       wrapButton,
       themeButton,
       fullButton,
-      collapseButton,
-      reloadButton
+      collapseButton
     );
 
     header.append(languageLabel, actions);

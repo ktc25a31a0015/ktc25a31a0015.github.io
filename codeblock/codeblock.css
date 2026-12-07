@@ -5,13 +5,19 @@
     --cb-border: #303030;
     --cb-muted: #999;
 
-    position: relative;
     width: 100%;
-    overflow: 16px 0;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    margin: 0;
+    overflow: hidden;
+
     border: 1px solid var(--cb-border);
     border-radius: 12px;
     background: var(--cb-bg);
     color: var(--cb-text);
+
     font-family: Arial, sans-serif;
 }
 
